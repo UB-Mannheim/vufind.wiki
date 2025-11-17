@@ -62,17 +62,20 @@ SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" SOLR_ULIMIT_CHECKS=false 
 
 Now load http://localhost:8000/vufind/Install/ in your web browser.
 
-In MariaDB:
+Create admin user in MariaDB:
 ```
--- Benutzer anlegen
-CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin';
+# Benutzer anlegen
+mariadb --execute="CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin';"
 
--- Alle Rechte geben
-GRANT ALL ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
+# Alle Rechte geben
+mariadb --execute="GRANT ALL ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;"
 
--- Rechte aktivieren
-FLUSH PRIVILEGES;
+# Rechte aktivieren
+mariadb --execute="FLUSH PRIVILEGES;"
 ```
 
+Install demo:
+```
 vendor/bin/phing shutdown -Dmysqlrootuser=admin -Dmysqlrootpass=admin -Ddb_connection_string='mariadb://admin@localhost/vufind'
-SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" vendor/bin/phing startup -Dmysqlrootuser=admin -Dmysqlrootpass=admin -Ddb_connection_string='mariadb://admin@localhost/vufind'
+COMPOSER_ALLOW_SUPERUSER=1 SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" vendor/bin/phing startup -Dmysqlrootuser=admin -Dmysqlrootpass=admin -Ddb_connection_string='mariadb://admin@localhost/vufind'
+```
