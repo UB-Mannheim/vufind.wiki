@@ -11,8 +11,8 @@ These instructions were tested on Debian trixie (the current stable release) in 
 apt-get update
 apt-get upgrade -y
 
-# Install editor.
-apt-get install -y vim-tiny
+# Install Git and editor.
+apt-get install -y git vim-tiny
 
 # Install Apache web server.
 apt-get -y install apache2
@@ -32,13 +32,10 @@ apt-get -y install default-jdk
 # Get latest VuFind code.
 git clone https://github.com/UB-Mannheim/vufind.git /usr/local/vufind
 
-# Install composer.
-apt-get -y composer
+# Install composer and npm.
+apt-get install -y composer npm
 cd /usr/local/vufind
 composer install
-
-# Install npm.
-apt-get -y npm
 npm install
 npm run build
 
@@ -57,5 +54,5 @@ service mariadb restart
 service php8.4-fpm restart
 
 # Start Solr.
-/solr.sh start
+SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" SOLR_ULIMIT_CHECKS=false ./solr.sh start
 ```
