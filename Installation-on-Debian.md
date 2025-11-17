@@ -44,6 +44,9 @@ touch /var/log/vufind.log
 chown www-data: /var/log/vufind.log
 chown -R www-data: /usr/local/vufind/local/
 
+php public/index.php install/install --non-interactive --module-name=ubma
+php public/index.php install/database vufind vufind vufind
+
 # Add and enable Apache configuration.
 ln -s /usr/local/vufind/local/httpd-vufind.conf /etc/apache2/conf-available
 a2enconf httpd-vufind
@@ -56,3 +59,20 @@ service php8.4-fpm restart
 # Start Solr.
 SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" SOLR_ULIMIT_CHECKS=false ./solr.sh start
 ```
+
+Now load http://localhost:8000/vufind/Install/ in your web browser.
+
+In MariaDB:
+```
+-- Benutzer anlegen
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin';
+
+-- Alle Rechte geben
+GRANT ALL ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
+
+-- Rechte aktivieren
+FLUSH PRIVILEGES;
+```
+
+vendor/bin/phing shutdown -Dmysqlrootuser=admin -Dmysqlrootpass=admin -Ddb_connection_string='mariadb://admin@localhost/vufind'
+SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" vendor/bin/phing startup -Dmysqlrootuser=admin -Dmysqlrootpass=admin -Ddb_connection_string='mariadb://admin@localhost/vufind'
