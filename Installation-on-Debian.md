@@ -72,3 +72,17 @@ Install demo:
 vendor/bin/phing shutdown
 COMPOSER_ALLOW_SUPERUSER=1 SOLR_ADDITIONAL_START_OPTIONS="--force --user-managed" vendor/bin/phing startup
 ```
+
+### PHP-FPM
+
+Create a local configuration file, for example /etc/php/8.4/mods-available/ubma.ini (Debian stable, UB Mannheim):
+```
+[Session]
+; Enable garbage collection with 1 h timeout for /tmp/vufind_sessions.
+session.use_strict_mode = 1
+session.gc_probability = 1
+session.gc_divisor = 10
+session.gc_maxlifetime = 3600
+```
+
+Activate this configuration, for the example with `phpenmod ubma`. Then reload or restart PHP-FPM.
