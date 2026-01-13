@@ -6,4 +6,7 @@ Testweise ist GVI mit Search2 konfiguriert. Das liefert Suchergebnisse in `Recor
 
 In der weiteren Verarbeitung in getSolrRecord wird geschaut, ob es einen Record Driver namens "Search2GviMarcATOBV" (Präfix + record_format oder recordtype) gibt und als Fallback der Record Driver "Search2Default" genommen. Search2Default ist eine Erweiterung von SolrDefault.
 
-Mit `php public/index.php generate plugin VuFind\\RecordDriver\\Search2GviMarcATOBV` lässt sich ein neuer Record Driver erzeugen, aber da es auch weitere Werte für `recordtype` gibt, hilft das nicht wirklich. Deshalb sollte eventuell `record_format` gesetzt werden. Allerdings hat BOSS tatsächlich viele Implementierungen, nämlich SolrGviMarc.php, SolrGviMarcDE101.php, SolrGviMarcDE600.php, SolrGviMarcDE602.php, SolrGviMarcDE604.php, SolrGviMarcDE627.php, SolrGviMarcATOBV.php, SolrGviMarcDE576.php, SolrGviMarcDE601.php, SolrGviMarcDE603.php und SolrGviMarcDE605.php.
+Mit
+`php public/index.php generate plugin VuFind\\RecordDriver\\Search2GviMarcATOBV` oder noch besser
+`php public/index.php generate plugin VuFind\\RecordDriver\\SolrGviMarcDE605 VuFind\\RecordDriver\\SolrDefaultFactory`
+lässt sich ein neuer Record Driver erzeugen, aber da es auch weitere Werte für `recordtype` gibt, hilft das nicht wirklich. Deshalb sollte eventuell `record_format` gesetzt werden. Allerdings hat BOSS tatsächlich viele Implementierungen, nämlich SolrGviMarc.php, SolrGviMarcDE101.php, SolrGviMarcDE600.php, SolrGviMarcDE602.php, SolrGviMarcDE604.php, SolrGviMarcDE627.php, SolrGviMarcATOBV.php, SolrGviMarcDE576.php, SolrGviMarcDE601.php, SolrGviMarcDE603.php und SolrGviMarcDE605.php.
