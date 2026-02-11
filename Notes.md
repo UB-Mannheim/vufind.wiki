@@ -10,3 +10,9 @@ Mit
 `php public/index.php generate plugin VuFind\\RecordDriver\\Search2GviMarcATOBV` oder noch besser
 `php public/index.php generate plugin VuFind\\RecordDriver\\SolrGviMarcDE605 VuFind\\RecordDriver\\SolrDefaultFactory`
 lässt sich ein neuer Record Driver erzeugen, aber da es auch weitere Werte für `recordtype` gibt, hilft das nicht wirklich. Deshalb sollte eventuell `record_format` gesetzt werden. Allerdings hat BOSS tatsächlich viele Implementierungen, nämlich SolrGviMarc.php, SolrGviMarcDE101.php, SolrGviMarcDE600.php, SolrGviMarcDE602.php, SolrGviMarcDE604.php, SolrGviMarcDE627.php, SolrGviMarcATOBV.php, SolrGviMarcDE576.php, SolrGviMarcDE601.php, SolrGviMarcDE603.php und SolrGviMarcDE605.php.
+
+## Links
+
+* https://vufind.org/wiki/configuration:gvi
+* https://vufind.org/wiki/configuration:k10plus-zentral
+* https://www.tub.tuhh.de/tubfind-blog/page/6/
