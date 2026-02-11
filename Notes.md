@@ -16,3 +16,6 @@ lässt sich ein neuer Record Driver erzeugen, aber da es auch weitere Werte für
 * https://vufind.org/wiki/configuration:gvi
 * https://vufind.org/wiki/configuration:k10plus-zentral
 * https://www.tub.tuhh.de/tubfind-blog/page/6/
+* https://wiki.k10plus.de/spaces/K10PLUS/pages/589135897/MARC-Export+f%C3%BCr+K10plus-Zentral
+* https://zeitschriftendatenbank.de/fileadmin/user_upload/ZDB/pdf/arbeitshilfen/ZDB_Bearbeiterkennzeichen.pdf
+* https://github.com/gbv/k10plus-items/blob/main/kxp-libraries.tsv
