@@ -71,6 +71,12 @@ Add default password for root in MariaDB:
 mariadb --execute="SET PASSWORD FOR 'root'@'localhost' = PASSWORD('password');"
 ```
 
+```
+# Create admin user for MariaDB.
+mariadb --execute="CREATE USER admin@localhost IDENTIFIED BY 'vufind';"
+mariadb --execute="GRANT ALL ON *.* TO admin@localhost WITH GRANT OPTION;"
+```
+
 Install demo:
 ```
 vendor/bin/phing shutdown
