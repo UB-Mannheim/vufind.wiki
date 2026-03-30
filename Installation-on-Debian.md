@@ -34,8 +34,12 @@ git clone https://github.com/UB-Mannheim/vufind.git /usr/local/vufind
 
 # Install composer and npm.
 apt-get install -y composer npm
+
+# Install PHP packages and Solr.
 cd /usr/local/vufind
 composer install
+
+# The two next steps are optional.
 npm install
 npm run build
 
@@ -86,3 +90,8 @@ session.gc_maxlifetime = 3600
 ```
 
 Activate this configuration, for the example with `phpenmod ubma`. Then reload or restart PHP-FPM.
+
+## Running tests
+```
+
+```
