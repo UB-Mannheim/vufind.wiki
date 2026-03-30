@@ -104,7 +104,24 @@ a2enmod proxy_fcgi setenvif
 apt-get -y install default-jdk
 git clone https://github.com/UB-Mannheim/vufind.git /usr/local/vufind
 apt-get install -y composer npm
+apt-get install -y chromium
 cd /usr/local/vufind
 composer install
+```
 
+```
+#!/usr/bin/env bash
+
+# chromium --disable-gpu --remote-debugging-address=0.0.0.0 --remote-debugging-port=9222 --window-size="1366,768" --disable-extensions --user-data-dir=~/chromium-test-user-dir &
+
+export LANG=C.UTF-8
+
+export VUFIND_HOME=/usr/local/vufind
+export VUFIND_LOCAL_DIR="/$VUFIND_HOME/local"
+export SOLR_PORT=8983
+
+cd $VUFIND_HOME
+
+exec $VUFIND_HOME/vendor/bin/phing -Dmysqlrootuser=admin -Dmysqlrootpass=vufind -Dmink_driver="chrome" -Dextra_shutdown_cleanup="sudo chown -R $USER: $VUFIND_LOCAL_DIR/cache" -Dapacheconfdir="/etc/apache2/conf-enabled" -Dapachectl="sudo /etc/init.d/apache2" -Dvufindurl=http://localhost/vufind_test $*
+exec $VUFIND_HOME/vendor/bin/phing -Dmysqlrootuser=admin -Dmysqlrootpass=vufind -Dmink_driver="chrome" $*
 ```
