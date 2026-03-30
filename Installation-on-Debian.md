@@ -93,5 +93,18 @@ Activate this configuration, for the example with `phpenmod ubma`. Then reload o
 
 ## Running tests
 ```
+apt-get update
+apt-get upgrade -y
+apt-get install -y git vim-tiny
+apt-get -y install apache2
+a2enmod rewrite
+apt-get -y install mariadb-server
+apt-get -y install php-mbstring php-pear php php-dev php-gd php-intl php-json php-ldap php-mysql php-xml php-soap php-curl
+a2enmod proxy_fcgi setenvif
+apt-get -y install default-jdk
+git clone https://github.com/UB-Mannheim/vufind.git /usr/local/vufind
+apt-get install -y composer npm
+cd /usr/local/vufind
+composer install
 
 ```
