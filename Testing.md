@@ -62,3 +62,5 @@ BUILD FINISHED
 
 Total time: 13 minutes  36.23 seconds
 ```
+
+After running the tests, some results are available in /tmp/build/vufind/reports: coverage/index.html (open in web browser to see code coverage), phpunit.xml (with details on all test results).
