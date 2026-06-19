@@ -49,15 +49,16 @@ chown www-data: /var/log/vufind.log
 chown -R www-data: /usr/local/vufind/local/
 
 php public/index.php install/install --non-interactive --module-name=ubma
+
+service mariadb restart
 php public/index.php install/database vufind vufind vufind
 
 # Add and enable Apache configuration.
 ln -s /usr/local/vufind/local/httpd-vufind.conf /etc/apache2/conf-available
 a2enconf httpd-vufind
 
-# (Re)start all required services.
+# (Re)start required services.
 service apache2 restart
-service mariadb restart
 service php8.4-fpm restart
 
 # Start Solr.
@@ -75,6 +76,7 @@ mariadb --execute="SET PASSWORD FOR 'root'@'localhost' = PASSWORD('password');"
 # Create admin user for MariaDB.
 mariadb --execute="CREATE USER admin@localhost IDENTIFIED BY 'vufind';"
 mariadb --execute="GRANT ALL ON *.* TO admin@localhost WITH GRANT OPTION;"
+mariadb --execute="GRANT ALL PRIVILEGES ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;"
 ```
 
 Install demo:
